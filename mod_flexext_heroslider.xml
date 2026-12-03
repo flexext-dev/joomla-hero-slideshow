@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>FlexExt Hero Slideshow</name>
+    <author>FlexExt</author>
+    <creationDate>2026-11</creationDate>
+    <copyright>(C) 2026 FlexExt. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <authorEmail>contact@flexext.dev</authorEmail>
+    <authorUrl>https://flexext.dev</authorUrl>
+    <version>1.0.0</version>
+    <description>MOD_FLEXEXT_HEROSLIDER_XML_DESC</description>
+    <namespace path="src">FlexExt\Module\HeroSlider</namespace>
+
+    <files>
+        <folder module="mod_flexext_heroslider">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>forms</folder>
+        <folder>language</folder>
+        <filename>LICENSE.txt</filename>
+        <filename>README.md</filename>
+    </files>
+
+    <media destination="mod_flexext_heroslider" folder="media">
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+
+    <languages folder="language">
+        <language tag="en-GB">en-GB/mod_flexext_heroslider.ini</language>
+        <language tag="en-GB">en-GB/mod_flexext_heroslider.sys.ini</language>
+        <language tag="pl-PL">pl-PL/mod_flexext_heroslider.ini</language>
+        <language tag="pl-PL">pl-PL/mod_flexext_heroslider.sys.ini</language>
+    </languages>
+
+    <updateservers>
+        <server type="extension" priority="1" name="FlexExt Hero Slideshow Updates">https://flexext.dev/updates/mod_flexext_heroslider.xml</server>
+    </updateservers>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="slides"
+                    type="subform"
+                    label="MOD_FLEXEXT_HEROSLIDER_SLIDES"
+                    description="MOD_FLEXEXT_HEROSLIDER_SLIDES_DESC"
+                    formsource="modules/mod_flexext_heroslider/forms/slide.xml"
+                    multiple="true"
+                    min="1"
+                    layout="joomla.form.field.subform.repeatable"
+                />
+
+                <field
+                    name="slider_height"
+                    type="list"
+                    label="MOD_FLEXEXT_HEROSLIDER_HEIGHT"
+                    description="MOD_FLEXEXT_HEROSLIDER_HEIGHT_DESC"
+                    default="480"
+                >
+                    <option value="360">360px (Compact)</option>
+                    <option value="480">480px (Standard Hero)</option>
+                    <option value="580">580px (Tall Hero)</option>
+                </field>
+
+                <field
+                    name="transition"
+                    type="list"
+                    label="MOD_FLEXEXT_HEROSLIDER_TRANSITION"
+                    description="MOD_FLEXEXT_HEROSLIDER_TRANSITION_DESC"
+                    default="fade"
+                >
+                    <option value="fade">MOD_FLEXEXT_HEROSLIDER_TRANS_FADE</option>
+                    <option value="slide">MOD_FLEXEXT_HEROSLIDER_TRANS_SLIDE</option>
+                </field>
+
+                <field
+                    name="autoplay"
+                    type="radio"
+                    label="MOD_FLEXEXT_HEROSLIDER_AUTOPLAY"
+                    description="MOD_FLEXEXT_HEROSLIDER_AUTOPLAY_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="interval"
+                    type="list"
+                    label="MOD_FLEXEXT_HEROSLIDER_INTERVAL"
+                    description="MOD_FLEXEXT_HEROSLIDER_INTERVAL_DESC"
+                    default="5500"
+                >
+                    <option value="4000">4s</option>
+                    <option value="5500">5.5s</option>
+                    <option value="7000">7s</option>
+                    <option value="10000">10s</option>
+                </field>
+
+                <field
+                    name="show_arrows"
+                    type="radio"
+                    label="MOD_FLEXEXT_HEROSLIDER_ARROWS"
+                    description="MOD_FLEXEXT_HEROSLIDER_ARROWS_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="show_dots"
+                    type="radio"
+                    label="MOD_FLEXEXT_HEROSLIDER_DOTS"
+                    description="MOD_FLEXEXT_HEROSLIDER_DOTS_DESC"
+                    layout="joomla.form.field.radio.switcher"
+                    default="1"
+                >
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field
+                    name="theme_mode"
+                    type="list"
+                    label="MOD_FLEXEXT_HEROSLIDER_THEME"
+                    description="MOD_FLEXEXT_HEROSLIDER_THEME_DESC"
+                    default="auto"
+                >
+                    <option value="auto">MOD_FLEXEXT_HEROSLIDER_THEME_AUTO</option>
+                    <option value="light">MOD_FLEXEXT_HEROSLIDER_THEME_LIGHT</option>
+                    <option value="dark">MOD_FLEXEXT_HEROSLIDER_THEME_DARK</option>
+                </field>
+            </fieldset>
+
+            <fieldset name="overview" label="MOD_FLEXEXT_HEROSLIDER_TAB_OVERVIEW" addfieldprefix="FlexExt\Module\HeroSlider\Site\Field">
+                <field
+                    name="overview_panel"
+                    type="herosliderdashboard"
+                    label=""
+                    hiddenLabel="true"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>

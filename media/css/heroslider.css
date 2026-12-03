@@ -1,0 +1,267 @@
+/* FlexExt Hero Slideshow - WCAG 2.2 AA Accessible Responsive Slider */
+.flx-hs {
+    --flx-hs-shell-bg: #ffffff;
+    --flx-hs-bar-bg: #f8fafc;
+    --flx-hs-border: #cbd5e1;
+    --flx-hs-bar-text: #0f172a;
+    --flx-hs-accent: #1d4ed8;
+    --flx-hs-cta-bg: #1d4ed8;
+    --flx-hs-cta-text: #ffffff;
+    --flx-hs-slide-bg: #0f172a;
+    --flx-hs-slide-fg: #ffffff;
+    --flx-hs-slide-sub: #e2e8f0;
+    --flx-hs-arrow-bg: #0f172a;
+    --flx-hs-arrow-fg: #ffffff;
+    --flx-hs-dot-bg: #94a3b8;
+    --flx-hs-dot-active: #1d4ed8;
+    --flx-hs-focus: #1d4ed8;
+    position: relative;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--flx-hs-shell-bg);
+    color: var(--flx-hs-bar-text);
+    border: 1px solid var(--flx-hs-border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.flx-hs[data-flx-theme="dark"],
+[data-bs-theme="dark"] .flx-hs[data-flx-theme="auto"],
+[data-color-scheme="dark"] .flx-hs[data-flx-theme="auto"],
+.dark .flx-hs[data-flx-theme="auto"] {
+    --flx-hs-shell-bg: #0f172a;
+    --flx-hs-bar-bg: #1e293b;
+    --flx-hs-border: #334155;
+    --flx-hs-bar-text: #f8fafc;
+    --flx-hs-accent: #93c5fd;
+    --flx-hs-cta-bg: #2563eb;
+    --flx-hs-cta-text: #ffffff;
+    --flx-hs-dot-bg: #64748b;
+    --flx-hs-dot-active: #93c5fd;
+    --flx-hs-focus: #93c5fd;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-bs-theme="light"]):not([data-color-scheme="light"]) .flx-hs[data-flx-theme="auto"] {
+        --flx-hs-shell-bg: #0f172a;
+        --flx-hs-bar-bg: #1e293b;
+        --flx-hs-border: #334155;
+        --flx-hs-bar-text: #f8fafc;
+        --flx-hs-accent: #93c5fd;
+        --flx-hs-cta-bg: #2563eb;
+        --flx-hs-cta-text: #ffffff;
+        --flx-hs-dot-bg: #64748b;
+        --flx-hs-dot-active: #93c5fd;
+        --flx-hs-focus: #93c5fd;
+    }
+}
+
+.flx-hs *,
+.flx-hs *::before,
+.flx-hs *::after {
+    box-sizing: border-box;
+}
+
+.flx-hs-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--flx-hs-slide-bg);
+    color: var(--flx-hs-slide-fg);
+}
+
+.flx-hs-h-360 .flx-hs-viewport { height: 360px; }
+.flx-hs-h-480 .flx-hs-viewport { height: 480px; }
+.flx-hs-h-580 .flx-hs-viewport { height: 580px; }
+
+@media (max-width: 767.98px) {
+    .flx-hs-h-360 .flx-hs-viewport { height: 300px; }
+    .flx-hs-h-480 .flx-hs-viewport { height: 360px; }
+    .flx-hs-h-580 .flx-hs-viewport { height: 400px; }
+}
+
+.flx-hs-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.flx-hs-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 36px 68px;
+    background-color: var(--flx-hs-slide-bg);
+    color: var(--flx-hs-slide-fg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+}
+
+.flx-hs-tr-slide .flx-hs-slide {
+    transform: translateX(36px);
+}
+
+.flx-hs-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flx-hs-slide {
+        transition: none;
+        transform: none;
+    }
+}
+
+.flx-hs-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.flx-hs-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(95deg, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.62) 55%, rgba(15, 23, 42, 0.25) 100%);
+}
+
+.flx-hs-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+
+.flx-hs-title {
+    margin: 0 0 12px;
+    font-size: clamp(1.45rem, 3vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.18;
+    color: var(--flx-hs-slide-fg);
+    background-color: transparent;
+}
+
+.flx-hs-sub {
+    margin: 0 0 20px;
+    font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+    line-height: 1.55;
+    color: var(--flx-hs-slide-sub);
+    background-color: transparent;
+}
+
+.flx-hs-cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-size: 0.96rem;
+    font-weight: 700;
+    text-decoration: none;
+    background-color: var(--flx-hs-cta-bg);
+    color: var(--flx-hs-cta-text);
+    border: 2px solid var(--flx-hs-cta-bg);
+    transition: filter 0.15s ease;
+}
+
+.flx-hs-cta:hover {
+    filter: brightness(1.1);
+    color: var(--flx-hs-cta-text);
+}
+
+.flx-hs-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: var(--flx-hs-arrow-bg);
+    color: var(--flx-hs-arrow-fg);
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.flx-hs-arrow:hover {
+    filter: brightness(1.2);
+}
+
+.flx-hs-prev { left: 14px; }
+.flx-hs-next { right: 14px; }
+
+@media (max-width: 767.98px) {
+    .flx-hs-slide {
+        padding: 24px 56px;
+    }
+    .flx-hs-arrow {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+.flx-hs-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    background-color: var(--flx-hs-bar-bg);
+    color: var(--flx-hs-bar-text);
+    border-top: 1px solid var(--flx-hs-border);
+}
+
+.flx-hs-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.flx-hs-dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--flx-hs-dot-bg);
+    cursor: pointer;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.flx-hs-dot.is-active {
+    width: 28px;
+    background-color: var(--flx-hs-dot-active);
+}
+
+.flx-hs-toggle {
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--flx-hs-border);
+    background-color: var(--flx-hs-shell-bg);
+    color: var(--flx-hs-bar-text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.flx-hs-toggle:hover {
+    border-color: var(--flx-hs-accent);
+    color: var(--flx-hs-accent);
+}
+
+.flx-hs button:focus-visible,
+.flx-hs a:focus-visible {
+    outline: 3px solid var(--flx-hs-focus);
+    outline-offset: 2px;
+}

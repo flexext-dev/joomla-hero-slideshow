@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <field
+        name="image"
+        type="media"
+        label="MOD_FLEXEXT_HEROSLIDER_SLIDE_IMAGE"
+        description="MOD_FLEXEXT_HEROSLIDER_SLIDE_IMAGE_DESC"
+    />
+    <field
+        name="alt"
+        type="text"
+        label="MOD_FLEXEXT_HEROSLIDER_SLIDE_ALT"
+        description="MOD_FLEXEXT_HEROSLIDER_SLIDE_ALT_DESC"
+        filter="string"
+    />
+    <field
+        name="title"
+        type="text"
+        label="MOD_FLEXEXT_HEROSLIDER_SLIDE_TITLE"
+        description="MOD_FLEXEXT_HEROSLIDER_SLIDE_TITLE_DESC"
+        filter="string"
+    />
+    <field
+        name="subtitle"
+        type="textarea"
+        label="MOD_FLEXEXT_HEROSLIDER_SLIDE_SUBTITLE"
+        description="MOD_FLEXEXT_HEROSLIDER_SLIDE_SUBTITLE_DESC"
+        rows="2"
+        filter="string"
+    />
+    <field
+        name="cta_label"
+        type="text"
+        label="MOD_FLEXEXT_HEROSLIDER_SLIDE_CTA_LABEL"
+        description="MOD_FLEXEXT_HEROSLIDER_SLIDE_CTA_LABEL_DESC"
+        filter="string"
+    />
+    <field
+        name="cta_url"
+        type="text"
+        label="MOD_FLEXEXT_HEROSLIDER_SLIDE_CTA_URL"
+        description="MOD_FLEXEXT_HEROSLIDER_SLIDE_CTA_URL_DESC"
+        filter="url"
+    />
+    <field
+        name="cta_new_tab"
+        type="radio"
+        label="MOD_FLEXEXT_HEROSLIDER_SLIDE_NEW_TAB"
+        layout="joomla.form.field.radio.switcher"
+        default="0"
+    >
+        <option value="0">JNO</option>
+        <option value="1">JYES</option>
+    </field>
+</form>
